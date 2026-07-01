@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ATAVA QuickBill - Corporate POS</title>
+    <title>ATAVA QuickBill - Premium Thermal POS</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -41,11 +41,18 @@
         }
         .bill-header { text-align: center; margin-bottom: 10px; }
         
-        /* Official ATAVA Brand Logo Configuration */
-        .logo-container { display: flex; justify-content: center; margin-bottom: 5px; }
-        .bill-logo-img { width: 90px; height: auto; object-fit: contain; }
+        /* PERFECT ROUND LOGO FIXED SYSTEM */
+        .logo-container { display: flex; justify-content: center; margin-bottom: 8px; }
+        .bill-logo-round { 
+            width: 70px; 
+            height: 70px; 
+            border: 2.5px solid #000; 
+            border-radius: 50%; 
+            object-fit: cover; /* Keeps image perfectly in ratio inside circle */
+            padding: 2px;
+        }
         
-        .bill-comp-name { font-size: 16px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 3px; }
+        .bill-comp-name { font-size: 16px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 5px; }
         .bill-sub-text { font-size: 10px; margin-top: 2px; font-weight: bold; text-transform: uppercase; }
         
         .bill-meta { margin-top: 12px; border-bottom: 1px dashed #000; padding-bottom: 5px; font-size: 12px; }
@@ -72,14 +79,12 @@
             .control-panel, .preview-label, .btn-green { display: none !important; }
             .bill-preview-container { padding: 0; background: none; }
             .thermal-bill { box-shadow: none; width: 100%; padding: 0; }
-            /* Enhances thermal black/white contrast for images */
-            .bill-logo-img { filter: grayscale(100%) contrast(120%); }
+            .bill-logo-round { filter: grayscale(100%) contrast(130%); border-color: #000; }
         }
     </style>
 </head>
 <body>
 
-    <!-- LEFT: CONTROLS PANEL -->
     <div class="control-panel">
         <div class="panel-title"><i class="fa-solid fa-file-invoice-dollar" style="color:#0284c7"></i> ATAVA QuickBill</div>
         
@@ -115,15 +120,13 @@
         <button class="btn btn-green" onclick="window.print()"><i class="fa-solid fa-print"></i> PRINT THERMAL BILL</button>
     </div>
 
-    <!-- RIGHT: RECEIPT PREVIEW WITH LOGO.JPG.JPG -->
     <div class="bill-preview-container">
         <div class="preview-label">Live Thermal Print Preview</div>
         
         <div class="thermal-bill" id="billTarget">
             <div class="bill-header">
-                <!-- INJECTED OFFICIAL LOGO FILE HERE -->
                 <div class="logo-container">
-                    <img src="logo.jpg.jpg" alt="ATAVA Logo" class="bill-logo-img">
+                    <img src="logo.jpg.jpg" alt="ATAVA" class="bill-logo-round">
                 </div>
                 
                 <div class="bill-comp-name">ATAVA DIGITAL SERVICES & TRADING</div>
